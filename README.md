@@ -289,3 +289,7 @@ make test
 ## Licence
 
 MIT.
+
+---
+
+[Changelog](CHANGELOG.md) · [Contributing](CONTRIBUTING.md) · [Security policy](SECURITY.md)
