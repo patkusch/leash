@@ -45,3 +45,7 @@ Add `--show` to see the flagged commands, with secrets masked. Do not paste that
 - Every finding says what the agent may do and why it matters, in plain words. "May run any command that starts with `git push`" is right. "Prefix rule with send-class verb" is not.
 - leash never prints a secret in full, never writes one anywhere, and never starts an MCP server. Changes that would break any of these will not be merged.
 - Report a security problem privately, as described in [SECURITY.md](SECURITY.md), not in a public issue.
+## If you change the example permission file
+
+Git may hide `docs/example/.claude/settings.local.json` from you, because Claude Code adds `.claude/settings.local.json` to your personal ignore list. The file is meant to be in this repo, so add it with `git add -f docs/example/.claude/settings.local.json`.
+
