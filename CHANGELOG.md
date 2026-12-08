@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- **Hidden only on your computer.** A permission file or chat transcript folder that git ignores only because of your own settings (a global ignore file, or `.git/info/exclude`) used to count as safe. It is not safe for a teammate or a second computer, so leash now says so: medium when the project has a remote, low when it does not.
+
 ## 0.4.2 (2026-11-11)
 
 - **Fix: the demo project showed no secrets.** 0.4.1 taught leash to ignore placeholder values that start with "example", and the demo's two planted passwords did. They now use values that do not look like placeholders, and a new test runs the same demo check locally that CI runs, so this cannot pass `make test` and fail on GitHub again. Use 0.4.2 rather than 0.4.1.

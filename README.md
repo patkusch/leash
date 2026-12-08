@@ -67,7 +67,7 @@ Useful options:
 | `--baseline FILE` | hide the findings in that file, so only new ones show and fail the run |
 | `--suggest` | print the deny rules worth adding, ready to paste into `settings.json` |
 | `--fail-on critical` | exit with an error only for critical findings (`high` is the default, `never` always passes) |
-| `--gitignore` | add `.claude/settings.local.json` to `.gitignore` in every repo where it is not ignored |
+| `--gitignore` | add `.claude/settings.local.json` to the project's `.gitignore` in every repo that does not have the line |
 | `--rule 'Bash(git push:*)'` | grade one rule and stop, without looking at any file |
 | `--install-hook` | make leash the pre-commit hook of the repo you are in |
 | `--staged` | check only what is staged for the next commit (this is what the hook runs) |
@@ -225,7 +225,7 @@ Run `make demo` to see the whole thing.
 |---|---|---|
 | `~/.claude/settings.json` | you | allow rules, `defaultMode`, the `env` block, MCP servers |
 | `<project>/.claude/settings.json` | you, shared with the team, usually committed | the same |
-| `<project>/.claude/settings.local.json` | Claude Code, when you choose "don't ask again" | the same, plus: is it committed, was it ever, is it ignored |
+| `<project>/.claude/settings.local.json` | Claude Code, when you choose "don't ask again" | the same, plus: is it committed, was it ever, is it ignored, and does the ignore rule travel with the project |
 | `<project>/.mcp.json` | you, usually committed | tokens in server `env`, `headers`, `url`, `command`, `args` |
 | `~/.claude.json` | Claude Code | per-project allowed tools and MCP servers |
 | managed settings | an administrator | the same as your own settings |
@@ -284,7 +284,7 @@ leash reads settings, not sessions. For what an agent actually did, see [acta](h
 make test
 ```
 
-180 tests, no network, no home-folder files, including the benchmark: a planted leak that is missed, or a lookalike that is flagged, fails the build. Each one builds its own throw-away project or git repo.
+188 tests, no network, no home-folder files, including the benchmark: a planted leak that is missed, or a lookalike that is flagged, fails the build. Each one builds its own throw-away project or git repo.
 
 ## Licence
 
