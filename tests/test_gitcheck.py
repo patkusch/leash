@@ -130,3 +130,43 @@ class AddToGitignore(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class WhereTheIgnoreRuleLives(unittest.TestCase):
+    def setUp(self):
+        self._tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self._tmp.cleanup)
+        self.repo = make_repo(Path(self._tmp.name) / "r")
+        self.file = self.repo / "local.json"
+        self.file.write_text("{}")
+
+    def test_a_rule_in_the_repos_gitignore_travels_with_the_repo(self):
+        (self.repo / ".gitignore").write_text("local.json\n")
+        st = gitcheck.status(self.file, use_gh=False)
+        self.assertEqual((st.ignored, st.ignored_by, st.ignored_only_here), (True, ".gitignore", False))
+
+    def test_a_rule_in_the_clones_private_exclude_file_does_not(self):
+        (self.repo / ".git" / "info").mkdir(exist_ok=True)
+        (self.repo / ".git" / "info" / "exclude").write_text("local.json\n")
+        st = gitcheck.status(self.file, use_gh=False)
+        self.assertTrue(st.ignored and st.ignored_only_here, st.ignored_by)
+
+    def test_a_rule_in_a_personal_global_ignore_file_does_not_either(self):
+        personal = Path(self._tmp.name) / "my-ignore"
+        personal.write_text("local.json\n")
+        with mock.patch.dict("os.environ", {"GIT_CONFIG_VALUE_0": str(personal)}):
+            st = gitcheck.status(self.file, use_gh=False)
+        self.assertEqual(st.ignored_by, str(personal))
+        self.assertTrue(st.ignored_only_here)
+
+    def test_a_file_that_is_not_ignored_names_no_rule(self):
+        st = gitcheck.status(self.file, use_gh=False)
+        self.assertEqual((st.ignored, st.ignored_by, st.ignored_only_here), (False, None, False))
+
+    def test_reading_what_git_prints(self):
+        self.assertEqual(gitcheck.ignore_source(".gitignore:1:local.json\tlocal.json\n"), ".gitignore")
+        self.assertEqual(gitcheck.ignore_source("/home/a/.config/git/ignore:3:**/x\tx\n"), "/home/a/.config/git/ignore")
+        self.assertIsNone(gitcheck.ignore_source(""))
+        self.assertTrue(gitcheck.is_shared_ignore("sub/.gitignore"))
+        for personal in ("/home/a/.gitignore", "~/.gitignore", ".git/info/exclude"):
+            self.assertFalse(gitcheck.is_shared_ignore(personal), personal)
