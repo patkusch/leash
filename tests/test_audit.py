@@ -113,6 +113,22 @@ class GitAuditTests(unittest.TestCase):
         g = by_kind(self.run_audit(repo), "git")
         self.assertEqual([x.level for x in g], ["info"])
 
+    def only_here(self, repo):
+        (repo / ".git" / "info").mkdir(exist_ok=True)
+        (repo / ".git" / "info" / "exclude").write_text(".claude/settings.local.json\n")
+        self.local(repo, {"permissions": {"allow": ["Bash(ls:*)"]}})
+        return by_kind(self.run_audit(repo), "git")
+
+    def test_ignored_only_on_this_computer_is_medium_when_the_repo_is_shared(self):
+        g = self.only_here(make_repo(self.root / "r", remote="https://github.com/someone/thing.git"))
+        self.assertEqual([x.level for x in g], ["medium"])
+        self.assertIn("only on this computer", g[0].title)
+        self.assertIn("exclude", g[0].detail)
+
+    def test_ignored_only_on_this_computer_is_low_without_a_remote(self):
+        g = self.only_here(make_repo(self.root / "r"))
+        self.assertEqual([x.level for x in g], ["low"])
+
     def test_tracked_is_high_or_critical(self):
         repo = make_repo(self.root / "r", remote="https://github.com/someone/thing.git")
         self.local(repo, {"permissions": {"allow": ["Bash(ls:*)"]}})

@@ -352,6 +352,14 @@ def _git_findings(src: Source, has_secret: bool, use_gh: bool) -> list[Finding]:
                                "Claude Code tries to ignore it for you; that has not happened here.",
                                "Add `.claude/settings.local.json` to .gitignore (`leash --gitignore` does that).",
                                str(src.path), proj))
+        elif st.ignored_only_here:
+            level = "medium" if st.remote else "low"
+            out.append(Finding(level, "git", "your 'don't ask again' file is hidden from git only on this computer",
+                               f"The ignore rule is in {st.ignored_by}, which does not travel with the project. "
+                               "On another computer, or for a teammate, `git add .` would commit the file.",
+                               "Add `.claude/settings.local.json` to the project's .gitignore "
+                               "(`leash --gitignore` does that).",
+                               str(src.path), proj))
         else:
             out.append(Finding("info", "git", "your 'don't ask again' file is ignored by git", "", "",
                                str(src.path), proj))
