@@ -390,6 +390,12 @@ def _transcript_git(src: Source, has_secret: bool, use_gh: bool) -> list[Finding
         return [Finding("medium", "git", "SpecStory saves chat transcripts here and git does not ignore them",
                         "Nothing stops the next `git add -A` from committing every conversation, passwords included.",
                         "Add `.specstory/` to .gitignore.", folder, proj)]
+    if st.ignored_only_here:
+        return [Finding("medium" if st.remote else "low", "git",
+                        "SpecStory chat transcripts are hidden from git only on this computer",
+                        f"The ignore rule is in {st.ignored_by}, which does not travel with the project. "
+                        "On another computer, or for a teammate, `git add .` would commit every conversation.",
+                        "Add `.specstory/` to the project's .gitignore.", folder, proj)]
     return []
 
 

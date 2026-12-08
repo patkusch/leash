@@ -68,6 +68,16 @@ class TranscriptTests(unittest.TestCase):
         self.write(repo, "a.md", "nothing secret")
         self.assertEqual(self.audit([repo]), [])
 
+    def test_folder_ignored_only_on_this_computer_is_noted_once(self):
+        repo = make_repo(self.root / "r", remote="https://example.com/x.git")
+        (repo / ".git" / "info").mkdir(exist_ok=True)
+        (repo / ".git" / "info" / "exclude").write_text(".specstory/\n")
+        self.write(repo, "a.md", "nothing secret")
+        self.write(repo, "b.md", "nothing secret either")
+        g = [x for x in self.audit([repo]) if x.kind == "git"]
+        self.assertEqual([x.level for x in g], ["medium"])
+        self.assertIn("only on this computer", g[0].title)
+
     def test_committed_transcript_with_secret_is_critical(self):
         repo = make_repo(self.root / "r")
         self.write(repo)
