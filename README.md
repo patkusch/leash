@@ -67,7 +67,7 @@ Useful options:
 | `--baseline FILE` | hide the findings in that file, so only new ones show and fail the run |
 | `--suggest` | print the deny rules worth adding, ready to paste into `settings.json` |
 | `--fail-on critical` | exit with an error only for critical findings (`high` is the default, `never` always passes) |
-| `--gitignore` | add `.claude/settings.local.json` to the project's `.gitignore` in every repo that does not have the line |
+| `--gitignore` | add `.claude/settings.local.json` (and `.specstory/`, where chat transcripts are saved) to the project's `.gitignore` in every repo that does not have the line |
 | `--rule 'Bash(git push:*)'` | grade one rule and stop, without looking at any file |
 | `--install-hook` | make leash the pre-commit hook of the repo you are in |
 | `--staged` | check only what is staged for the next commit (this is what the hook runs) |
@@ -284,7 +284,7 @@ leash reads settings, not sessions. For what an agent actually did, see [acta](h
 make test
 ```
 
-188 tests, no network, no home-folder files, including the benchmark: a planted leak that is missed, or a lookalike that is flagged, fails the build. Each one builds its own throw-away project or git repo.
+189 tests, no network, no home-folder files, including the benchmark: a planted leak that is missed, or a lookalike that is flagged, fails the build. Each one builds its own throw-away project or git repo.
 
 ## Licence
 
