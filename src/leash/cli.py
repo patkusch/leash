@@ -120,14 +120,16 @@ def main(argv: list[str] | None = None) -> int:
 
     result = scan([Path(f) for f in args.folders], include_user=not args.no_user)
     if args.gitignore and not args.no_git:
-        done: set[Path] = set()
+        done: set[tuple] = set()
+        lines = {"claude-local": ".claude/settings.local.json", "transcript": ".specstory/"}
         for src in result.sources:
-            if src.kind == "claude-local" and src.project is not None:
+            line = lines.get(src.kind)
+            if line and src.project is not None:
                 root = gitcheck.repo_root(src.project)
-                if root and root not in done:
-                    done.add(root)
-                    if gitcheck.add_to_gitignore(root):
-                        print(f"added .claude/settings.local.json to {root / '.gitignore'}", file=sys.stderr)
+                if root and (root, line) not in done:
+                    done.add((root, line))
+                    if gitcheck.add_to_gitignore(root, line):
+                        print(f"added {line} to {root / '.gitignore'}", file=sys.stderr)
 
     if args.fix:
         changed = False

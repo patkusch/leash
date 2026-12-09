@@ -74,6 +74,17 @@ class CliTests(unittest.TestCase):
         _, _, err = run(str(self.root), "--no-user", "--no-gh", "--gitignore")
         self.assertEqual(err, "")
 
+    def test_gitignore_flag_also_hides_chat_transcripts(self):
+        repo = make_repo(self.root / "r")
+        chats = repo / ".specstory" / "history"
+        chats.mkdir(parents=True)
+        (chats / "2026-12-01_chat.md").write_text("# a chat\n\nnothing secret here\n")
+        _, _, err = run(str(self.root), "--no-user", "--no-gh", "--gitignore")
+        self.assertIn("added .specstory/", err)
+        self.assertEqual((repo / ".gitignore").read_text(), ".specstory/\n")
+        _, _, err = run(str(self.root), "--no-user", "--no-gh", "--gitignore")
+        self.assertEqual(err, "")
+
 
 if __name__ == "__main__":
     unittest.main()
