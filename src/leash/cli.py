@@ -73,7 +73,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--no-history", action="store_true", help="do not read old commits for secrets")
     ap.add_argument("--no-gh", action="store_true", help="do not ask GitHub whether a repo is public")
     ap.add_argument("--gitignore", action="store_true",
-                    help="add .claude/settings.local.json to .gitignore in every repo where it is missing")
+                    help="add .claude/settings.local.json and .specstory/ to .gitignore in every repo where they are missing")
     ap.add_argument("--fix", action="store_true",
                     help="remove rules that have a secret in them (a backup goes to ~/.leash/backups first)")
     ap.add_argument("--baseline", metavar="FILE",
