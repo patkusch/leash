@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.5.0 (2026-12-10)
 
 - **`--gitignore` covers chat transcripts.** It now also adds `.specstory/` to the project's `.gitignore`, so one command fixes both warnings.
 - **Hidden only on your computer.** A permission file or chat transcript folder that git ignores only because of your own settings (a global ignore file, or `.git/info/exclude`) used to count as safe. It is not safe for a teammate or a second computer, so leash now says so: medium when the project has a remote, low when it does not.

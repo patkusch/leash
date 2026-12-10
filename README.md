@@ -139,7 +139,7 @@ If you use the [pre-commit](https://pre-commit.com) tool, add this to `.pre-comm
 ```yaml
 repos:
   - repo: https://github.com/patkusch/leash
-    rev: v0.4.2
+    rev: v0.5.0
     hooks:
       - id: leash
 ```
@@ -150,7 +150,7 @@ repos:
 - uses: actions/checkout@v7
   with:
     fetch-depth: 0          # full history, so old versions are checked too
-- uses: patkusch/leash@v0.4.2
+- uses: patkusch/leash@v0.5.0
   with:
     path: .
     fail-on: critical       # or high, or never
@@ -169,7 +169,7 @@ steps:
   - uses: actions/checkout@v7
     with:
       fetch-depth: 0
-  - uses: patkusch/leash@v0.4.2
+  - uses: patkusch/leash@v0.5.0
     with:
       fail-on: never
       sarif-file: leash.sarif
