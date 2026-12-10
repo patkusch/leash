@@ -8,3 +8,5 @@ authors:
     given-names: "Patricia"
 repository-code: "https://github.com/patkusch/leash"
 license: MIT
+version: 0.5.0
+date-released: 2026-12-10
