@@ -4,6 +4,7 @@
 
 - A folder name with a typo was skipped without a word, so the run looked clean and passed. It now stops with exit code 3.
 - A mistyped option exited with 2, which in leash means "critical finding". A CI step could not tell the two apart. It now exits with 3, "could not run".
+- `--usage 0` was skipped without a word, and a negative number counted nothing. Both are now refused.
 
 ## 0.5.0 (2026-12-10)
 

@@ -102,6 +102,9 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.rule:
         return _grade_rules(args.rule)
+    if args.usage is not None and args.usage < 1:
+        print("leash: --usage takes a number of days, 1 or more", file=sys.stderr)
+        return 3
 
     if args.install_hook:
         repo = _repo(args.folders[0])

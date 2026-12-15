@@ -137,3 +137,9 @@ class ClearErrors(unittest.TestCase):
             main(["--fail-on", "sometimes"])
         self.assertEqual(stop.exception.code, 3)
         self.assertIn("invalid choice", err.getvalue())
+
+    def test_usage_needs_one_day_or_more(self):
+        for days in ("0", "-5"):
+            code, out, err = run(str(self.root), "--no-user", "--no-git", "--usage", days)
+            self.assertEqual(code, 3, days)
+            self.assertIn("leash: --usage takes a number of days, 1 or more", err)
