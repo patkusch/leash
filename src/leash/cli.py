@@ -174,7 +174,12 @@ def main(argv: list[str] | None = None) -> int:
             findings.extend(audit_history(repo, result.ignores, result.roots, use_gh=not args.no_gh))
 
     if args.usage:
-        add_usage(findings, args.usage, Path(args.logs).expanduser() if args.logs else usage.default_log_dir())
+        log_dir = Path(args.logs).expanduser() if args.logs else usage.default_log_dir()
+        if not log_dir.is_dir():
+            print(f"leash: found no Claude Code session logs in {log_dir}, so use cannot be counted. "
+                  "Point --logs at them, or leave out --usage", file=sys.stderr)
+            return 3
+        add_usage(findings, args.usage, log_dir)
 
     if args.write_baseline:
         n = baseline.write(findings, Path(args.write_baseline))

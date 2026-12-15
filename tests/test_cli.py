@@ -143,3 +143,11 @@ class ClearErrors(unittest.TestCase):
             code, out, err = run(str(self.root), "--no-user", "--no-git", "--usage", days)
             self.assertEqual(code, 3, days)
             self.assertIn("leash: --usage takes a number of days, 1 or more", err)
+
+    def test_usage_with_no_session_logs_stops_instead_of_calling_every_rule_unused(self):
+        proj = self.root / "proj"
+        write_json(proj / ".claude" / "settings.json", {"permissions": {"allow": ["Bash(git push:*)"]}})
+        code, out, err = run(str(proj), "--no-user", "--no-git", "--usage", "--logs", str(self.root / "no-logs"))
+        self.assertEqual(code, 3)
+        self.assertIn("leash: found no Claude Code session logs in", err)
+        self.assertNotIn("not used", out)
