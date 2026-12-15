@@ -284,7 +284,7 @@ leash reads settings, not sessions. For what an agent actually did, see [acta](h
 make test
 ```
 
-189 tests, no network, no home-folder files, including the benchmark: a planted leak that is missed, or a lookalike that is flagged, fails the build. Each one builds its own throw-away project or git repo.
+194 tests, no network, no home-folder files, including the benchmark: a planted leak that is missed, or a lookalike that is flagged, fails the build. Each one builds its own throw-away project or git repo.
 
 ## Licence
 

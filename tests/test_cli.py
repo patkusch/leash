@@ -151,3 +151,9 @@ class ClearErrors(unittest.TestCase):
         self.assertEqual(code, 3)
         self.assertIn("leash: found no Claude Code session logs in", err)
         self.assertNotIn("not used", out)
+
+    def test_a_baseline_that_cannot_be_saved_is_a_plain_message(self):
+        target = self.root / "no-such-folder" / "base.json"
+        code, out, err = run(str(self.root), "--no-user", "--no-git", "--write-baseline", str(target))
+        self.assertEqual(code, 3)
+        self.assertIn(f"leash: could not save the baseline {target}", err)

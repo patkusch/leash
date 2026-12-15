@@ -182,7 +182,11 @@ def main(argv: list[str] | None = None) -> int:
         add_usage(findings, args.usage, log_dir)
 
     if args.write_baseline:
-        n = baseline.write(findings, Path(args.write_baseline))
+        try:
+            n = baseline.write(findings, Path(args.write_baseline))
+        except OSError as e:
+            print(f"leash: could not save the baseline {args.write_baseline}: {e.strerror}", file=sys.stderr)
+            return 3
         print(f"wrote {n} finding(s) to {args.write_baseline}. Review it, then use --baseline {args.write_baseline}")
         return 0
     if args.baseline:
