@@ -115,3 +115,19 @@ class DemoProjectTests(unittest.TestCase):
         self.assertEqual(len(secrets), 2, data["summary"])
         self.assertEqual(code, 2)
         self.assertNotIn("Pl4nted-demo-pw", out.getvalue())
+
+
+class ClearErrors(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.root = Path(self.tmp.name)
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def test_a_folder_that_does_not_exist_stops_the_run_instead_of_looking_clean(self):
+        missing = self.root / "typo"
+        code, out, err = run(str(missing), "--no-user", "--no-git")
+        self.assertEqual(code, 3)
+        self.assertIn(f"leash: {missing} is not a folder", err)
+        self.assertEqual(out, "")

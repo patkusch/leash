@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- A folder name with a typo was skipped without a word, so the run looked clean and passed. It now stops with exit code 3.
+
 ## 0.5.0 (2026-12-10)
 
 - **`--gitignore` covers chat transcripts.** It now also adds `.specstory/` to the project's `.gitignore`, so one command fixes both warnings.

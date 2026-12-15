@@ -118,6 +118,11 @@ def main(argv: list[str] | None = None) -> int:
             print("Commit stopped by leash. Fix the above, or skip the check once with `git commit --no-verify`.")
         return exit_code(findings, args.fail_on)
 
+    missing = [f for f in args.folders if not Path(f).expanduser().is_dir()]
+    if missing:
+        for f in missing:
+            print(f"leash: {f} is not a folder", file=sys.stderr)
+        return 3
     result = scan([Path(f) for f in args.folders], include_user=not args.no_user)
     if args.gitignore and not args.no_git:
         done: set[tuple] = set()
