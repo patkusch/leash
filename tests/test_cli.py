@@ -131,3 +131,9 @@ class ClearErrors(unittest.TestCase):
         self.assertEqual(code, 3)
         self.assertIn(f"leash: {missing} is not a folder", err)
         self.assertEqual(out, "")
+
+    def test_a_wrong_option_exits_3_could_not_run_not_2_which_means_critical(self):
+        with self.assertRaises(SystemExit) as stop, contextlib.redirect_stderr(io.StringIO()) as err:
+            main(["--fail-on", "sometimes"])
+        self.assertEqual(stop.exception.code, 3)
+        self.assertIn("invalid choice", err.getvalue())

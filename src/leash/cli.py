@@ -48,8 +48,16 @@ def _repo(folder: str) -> Path | None:
     return root
 
 
+class _Parser(argparse.ArgumentParser):
+    """Exit code 2 means a critical finding, so a mistyped option must not use it."""
+
+    def error(self, message):
+        self.print_usage(sys.stderr)
+        self.exit(3, f"{self.prog}: error: {message}\n")
+
+
 def main(argv: list[str] | None = None) -> int:
-    ap = argparse.ArgumentParser(
+    ap = _Parser(
         prog="leash",
         description="See what your coding agents may do without asking, and whether a secret slipped into that list.",
         formatter_class=argparse.RawDescriptionHelpFormatter,
