@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- The README said 194 tests; there are 206. A new test now fails when the count in the README is wrong.
 - A `.leashignore` file that started with a byte-order mark lost its first line, so that folder was checked after all. The mark is now skipped.
 - `--fix` crashed on a settings file with comments or trailing commas. It now fixes it. The rewritten file has no comments, and the backup keeps the original.
 - `--gitignore` added a second copy of its line when the `.gitignore` started with a byte-order mark, even though git already obeyed the first one. It now sees the line is there.
