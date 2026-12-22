@@ -98,6 +98,8 @@ def _read(path: Path) -> tuple[str, str | None]:
         return path.read_text(encoding="utf-8-sig"), None   # -sig: a leading byte-order mark is not part of the file
     except FileNotFoundError:
         return "", "missing"
+    except UnicodeDecodeError as e:
+        return "", f"could not read: it is not UTF-8 text (byte {e.object[e.start]:#04x} at position {e.start})"
     except OSError as e:
         return "", f"could not read: {e}"
 

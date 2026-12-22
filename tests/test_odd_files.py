@@ -28,6 +28,11 @@ class OddFileTests(unittest.TestCase):
         self.assertIsNone(src.error)
         self.assertIn("secret", kinds)
 
+    def test_a_file_that_is_not_utf8_is_reported_not_a_crash(self):
+        self.settings.write_bytes(b'{"permissions": {"allow": ["Bash(echo \xff)"]}}')
+        src, _ = self.kinds()
+        self.assertIn("not UTF-8", src.error)
+
 
 if __name__ == "__main__":
     unittest.main()
