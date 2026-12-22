@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- A settings file that starts with a byte-order mark (Notepad and some Windows editors add one) was skipped as unreadable, so a password in it went unreported. It is now read like any other file.
 - A folder name with a typo was skipped without a word, so the run looked clean and passed. It now stops with exit code 3.
 - A mistyped option exited with 2, which in leash means "critical finding". A CI step could not tell the two apart. It now exits with 3, "could not run".
 - `--usage 0` was skipped without a word, and a negative number counted nothing. Both are now refused.

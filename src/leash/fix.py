@@ -54,7 +54,7 @@ def fix(src: Source, now: datetime | None = None) -> tuple[list[tuple[str, str]]
     removed = plan(src)
     if not removed:
         return [], None
-    data = json.loads(src.path.read_text(encoding="utf-8"))
+    data = json.loads(src.path.read_text(encoding="utf-8-sig"))
     for _name, rules in _rule_lists(src.kind, data):
         rules[:] = [r for r in rules if not (isinstance(r, str) and find_secrets(r))]
 

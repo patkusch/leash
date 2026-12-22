@@ -95,7 +95,7 @@ class Scan:
 
 def _read(path: Path) -> tuple[str, str | None]:
     try:
-        return path.read_text(encoding="utf-8"), None
+        return path.read_text(encoding="utf-8-sig"), None   # -sig: a leading byte-order mark is not part of the file
     except FileNotFoundError:
         return "", "missing"
     except OSError as e:
