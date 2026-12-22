@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- A `.leashignore` file that started with a byte-order mark lost its first line, so that folder was checked after all. The mark is now skipped.
 - `--fix` crashed on a settings file with comments or trailing commas. It now fixes it. The rewritten file has no comments, and the backup keeps the original.
 - `--gitignore` added a second copy of its line when the `.gitignore` started with a byte-order mark, even though git already obeyed the first one. It now sees the line is there.
 - `--gitignore` rewrote a `.gitignore` that uses Windows line endings with Unix ones, so every line in it showed as changed. It now adds its line in the file's own style and leaves the rest untouched.

@@ -95,6 +95,13 @@ class DiscoveryTests(unittest.TestCase):
         found = [s.project.name for s in scan([self.root / "skip" / "deep"], include_user=False).sources]
         self.assertEqual(found, ["deep"])                     # named on purpose: not skipped
 
+    def test_leashignore_saved_with_a_byte_order_mark(self):
+        write_json(self.root / "keep" / ".mcp.json", {})
+        write_json(self.root / "skip" / ".mcp.json", {})
+        (self.root / ".leashignore").write_bytes(b"\xef\xbb\xbfskip\n")
+        found = [s.project.name for s in scan([self.root], include_user=False).sources]
+        self.assertEqual(found, ["keep"])
+
 
 class FixAdviceTests(unittest.TestCase):
     def fix(self, raw):

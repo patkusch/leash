@@ -319,7 +319,7 @@ def read_ignore(folder: Path) -> list[IgnoreRule]:
         return []
     base = folder.resolve()
     out = []
-    for line in p.read_text(encoding="utf-8", errors="replace").splitlines():
+    for line in p.read_text(encoding="utf-8-sig", errors="replace").splitlines():
         line = line.strip()
         if line and not line.startswith("#"):
             out.append(IgnoreRule(base, line.strip("/")))
