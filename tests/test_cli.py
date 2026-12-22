@@ -144,6 +144,11 @@ class ClearErrors(unittest.TestCase):
             self.assertEqual(code, 3, days)
             self.assertIn("leash: --usage takes a number of days, 1 or more", err)
 
+    def test_usage_with_an_absurd_number_of_days_is_refused_not_a_crash(self):
+        code, _, err = run(str(self.root), "--no-user", "--no-git", "--usage", "99999999999")
+        self.assertEqual(code, 3)
+        self.assertIn("36500", err)
+
     def test_an_empty_rule_is_refused_not_graded(self):
         for rule in ("", "   "):
             code, out, err = run("--rule", rule)

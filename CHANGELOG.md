@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `--usage` with a huge number of days, such as `--usage 99999999999`, crashed with a Python error. It now says the most it takes is 36500 days (100 years).
 - `--json`, `--sarif` and `--markdown` could be given together, and leash quietly printed only one of them. Asking for two now stops with exit code 3.
 - `--rule ''` graded an empty rule as "medium, unknown tool". It is now refused with exit code 3.
 - An allow or deny list written as one string, without the square brackets, was read one letter at a time, so a rule such as `Bash(rm -rf:*)` was missed. A single string is now read as one rule.

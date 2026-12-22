@@ -27,6 +27,9 @@ exit codes: 0 nothing to fail on, 1 high (or medium with --fail-on medium), 2 cr
 """
 
 
+MAX_USAGE_DAYS = 36500   # a date this far back still fits; much further and Python cannot count back to it
+
+
 def _grade_rules(rules: list[str]) -> int:
     worst = 0
     for raw in rules:
@@ -108,6 +111,9 @@ def main(argv: list[str] | None = None) -> int:
         return _grade_rules(args.rule)
     if args.usage is not None and args.usage < 1:
         print("leash: --usage takes a number of days, 1 or more", file=sys.stderr)
+        return 3
+    if args.usage is not None and args.usage > MAX_USAGE_DAYS:
+        print(f"leash: --usage takes at most {MAX_USAGE_DAYS} days (100 years)", file=sys.stderr)
         return 3
 
     if args.install_hook:
