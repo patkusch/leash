@@ -151,6 +151,13 @@ class ClearErrors(unittest.TestCase):
             self.assertEqual(out, "")
             self.assertIn("empty", err)
 
+    def test_two_output_formats_at_once_are_refused(self):
+        for pair in (("--json", "--sarif"), ("--json", "--markdown"), ("--sarif", "--markdown")):
+            with self.assertRaises(SystemExit) as stop, contextlib.redirect_stderr(io.StringIO()) as err:
+                main([str(self.root), "--no-user", "--no-git", *pair])
+            self.assertEqual(stop.exception.code, 3, pair)
+            self.assertIn("not allowed with", err.getvalue())
+
     def test_usage_with_no_session_logs_stops_instead_of_calling_every_rule_unused(self):
         proj = self.root / "proj"
         write_json(proj / ".claude" / "settings.json", {"permissions": {"allow": ["Bash(git push:*)"]}})

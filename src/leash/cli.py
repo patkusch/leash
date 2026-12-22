@@ -66,10 +66,11 @@ def main(argv: list[str] | None = None) -> int:
                     help="folders to search for projects (default: the current folder)")
     ap.add_argument("--rule", action="append", default=[], metavar="RULE",
                     help="grade one permission rule and exit, e.g. --rule 'Bash(git push:*)'")
-    ap.add_argument("--json", action="store_true", help="print findings as JSON")
-    ap.add_argument("--sarif", action="store_true",
+    fmt = ap.add_mutually_exclusive_group()   # one report format at a time
+    fmt.add_argument("--json", action="store_true", help="print findings as JSON")
+    fmt.add_argument("--sarif", action="store_true",
                     help="print SARIF for GitHub code scanning (medium and worse findings only)")
-    ap.add_argument("--markdown", action="store_true", help="print a Markdown table, for a CI summary or a PR comment")
+    fmt.add_argument("--markdown", action="store_true", help="print a Markdown table, for a CI summary or a PR comment")
     ap.add_argument("--all", action="store_true", help="show low findings too")
     ap.add_argument("--min-level", choices=("critical", "high", "medium", "low", "info"), metavar="LEVEL",
                     help="only show findings at this level or worse: critical, high, medium, low or info. "
