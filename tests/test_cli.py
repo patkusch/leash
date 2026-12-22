@@ -144,6 +144,13 @@ class ClearErrors(unittest.TestCase):
             self.assertEqual(code, 3, days)
             self.assertIn("leash: --usage takes a number of days, 1 or more", err)
 
+    def test_an_empty_rule_is_refused_not_graded(self):
+        for rule in ("", "   "):
+            code, out, err = run("--rule", rule)
+            self.assertEqual(code, 3, repr(rule))
+            self.assertEqual(out, "")
+            self.assertIn("empty", err)
+
     def test_usage_with_no_session_logs_stops_instead_of_calling_every_rule_unused(self):
         proj = self.root / "proj"
         write_json(proj / ".claude" / "settings.json", {"permissions": {"allow": ["Bash(git push:*)"]}})

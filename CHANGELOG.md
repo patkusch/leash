@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `--rule ''` graded an empty rule as "medium, unknown tool". It is now refused with exit code 3.
 - An allow or deny list written as one string, without the square brackets, was read one letter at a time, so a rule such as `Bash(rm -rf:*)` was missed. A single string is now read as one rule.
 - `--baseline` given a JSON file that is not a leash baseline (a list, or a plain value) crashed with a Python error. It now says the file is not a baseline, with exit code 3.
 - A settings file with a byte that is not valid UTF-8 crashed leash with a Python error. It is now listed as a file leash could not read, and the rest of the check goes on.

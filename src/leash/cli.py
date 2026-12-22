@@ -101,6 +101,9 @@ def main(argv: list[str] | None = None) -> int:
     args = ap.parse_args(argv)
 
     if args.rule:
+        if any(not r.strip() for r in args.rule):
+            print("leash: --rule is empty. Give a rule, e.g. --rule 'Bash(git push:*)'", file=sys.stderr)
+            return 3
         return _grade_rules(args.rule)
     if args.usage is not None and args.usage < 1:
         print("leash: --usage takes a number of days, 1 or more", file=sys.stderr)
