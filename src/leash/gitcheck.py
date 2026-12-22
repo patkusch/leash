@@ -107,7 +107,7 @@ def add_to_gitignore(repo: Path, line: str = ".claude/settings.local.json") -> b
     gi = repo / ".gitignore"
     # Work on bytes: reading as text would turn Windows line endings into \n and rewrite every line.
     raw = gi.read_bytes() if gi.exists() else b""
-    existing = raw.decode("utf-8", errors="replace")
+    existing = raw.decode("utf-8-sig", errors="replace")   # git skips a leading byte-order mark too
     if any(ln.strip() == line for ln in existing.splitlines()):
         return False
     nl = b"\r\n" if b"\r\n" in raw else b"\n"

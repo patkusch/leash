@@ -134,6 +134,14 @@ class AddToGitignore(unittest.TestCase):
             self.assertTrue(gitcheck.add_to_gitignore(repo, "secret.json"))
             self.assertEqual((repo / ".gitignore").read_bytes(), b"node_modules\r\ndist\r\nsecret.json\r\n")
 
+    def test_a_line_after_a_byte_order_mark_counts_as_there(self):
+        # git skips a byte-order mark at the start of .gitignore, so the line already works.
+        with tempfile.TemporaryDirectory() as d:
+            repo = Path(d)
+            (repo / ".gitignore").write_bytes(b"\xef\xbb\xbfsecret.json\n")
+            self.assertFalse(gitcheck.add_to_gitignore(repo, "secret.json"))
+            self.assertEqual((repo / ".gitignore").read_bytes(), b"\xef\xbb\xbfsecret.json\n")
+
 
 if __name__ == "__main__":
     unittest.main()
