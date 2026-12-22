@@ -49,6 +49,15 @@ class FixTests(unittest.TestCase):
         self.assertEqual(stat.S_IMODE(backup.parent.stat().st_mode), 0o700)
         self.assertEqual(list((self.proj / ".claude").iterdir()), [path])   # no stray files
 
+    def test_a_file_with_comments_and_trailing_commas_is_fixed_not_a_crash(self):
+        path = self.proj / ".claude" / "settings.local.json"
+        path.parent.mkdir(parents=True)
+        path.write_text('{\n  // mine\n  "permissions": {"allow": ["Bash(ls:*)", "%s",],},\n}\n' % SECRET_RULE)
+        removed, backup = fix(self.src())
+        self.assertEqual(len(removed), 1)
+        self.assertEqual(json.loads(path.read_text())["permissions"]["allow"], ["Bash(ls:*)"])
+        self.assertIn("// mine", backup.read_text())                     # the comment is kept in the backup
+
     def test_gemini_tools_allowed(self):
         path = write_json(self.proj / ".gemini" / "settings.json",
                           {"tools": {"allowed": ["run_shell_command(git)", "run_shell_command(sshpass -p S3cretPass ssh h)"]}})

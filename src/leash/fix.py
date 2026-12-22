@@ -10,6 +10,7 @@ never next to the file, where it could be committed.
 
 from __future__ import annotations
 
+import copy
 import json
 import os
 import shutil
@@ -54,7 +55,8 @@ def fix(src: Source, now: datetime | None = None) -> tuple[list[tuple[str, str]]
     removed = plan(src)
     if not removed:
         return [], None
-    data = json.loads(src.path.read_text(encoding="utf-8-sig"))
+    # The scan already read the file, comments and trailing commas included; plain json.loads would choke on those.
+    data = copy.deepcopy(src.data)
     for _name, rules in _rule_lists(src.kind, data):
         rules[:] = [r for r in rules if not (isinstance(r, str) and find_secrets(r))]
 
