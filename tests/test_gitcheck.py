@@ -127,6 +127,13 @@ class AddToGitignore(unittest.TestCase):
             self.assertTrue(gitcheck.add_to_gitignore(repo, "secret.json"))
             self.assertEqual((repo / ".gitignore").read_text(), "node_modules\nsecret.json\n")
 
+    def test_windows_line_endings_are_kept(self):
+        with tempfile.TemporaryDirectory() as d:
+            repo = Path(d)
+            (repo / ".gitignore").write_bytes(b"node_modules\r\ndist\r\n")
+            self.assertTrue(gitcheck.add_to_gitignore(repo, "secret.json"))
+            self.assertEqual((repo / ".gitignore").read_bytes(), b"node_modules\r\ndist\r\nsecret.json\r\n")
+
 
 if __name__ == "__main__":
     unittest.main()

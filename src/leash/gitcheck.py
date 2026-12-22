@@ -105,9 +105,12 @@ def status(path: Path, use_gh: bool = True) -> GitStatus:
 def add_to_gitignore(repo: Path, line: str = ".claude/settings.local.json") -> bool:
     """Append a line to the repo's .gitignore unless it is already there. Returns True if written."""
     gi = repo / ".gitignore"
-    existing = gi.read_text(encoding="utf-8") if gi.exists() else ""
+    # Work on bytes: reading as text would turn Windows line endings into \n and rewrite every line.
+    raw = gi.read_bytes() if gi.exists() else b""
+    existing = raw.decode("utf-8", errors="replace")
     if any(ln.strip() == line for ln in existing.splitlines()):
         return False
-    sep = "" if (not existing or existing.endswith("\n")) else "\n"
-    gi.write_text(existing + sep + line + "\n", encoding="utf-8")
+    nl = b"\r\n" if b"\r\n" in raw else b"\n"
+    sep = b"" if (not raw or raw.endswith(b"\n")) else nl
+    gi.write_bytes(raw + sep + line.encode("utf-8") + nl)
     return True

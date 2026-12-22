@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `--gitignore` rewrote a `.gitignore` that uses Windows line endings with Unix ones, so every line in it showed as changed. It now adds its line in the file's own style and leaves the rest untouched.
 - `--usage` with a huge number of days, such as `--usage 99999999999`, crashed with a Python error. It now says the most it takes is 36500 days (100 years).
 - `--json`, `--sarif` and `--markdown` could be given together, and leash quietly printed only one of them. Asking for two now stops with exit code 3.
 - `--rule ''` graded an empty rule as "medium, unknown tool". It is now refused with exit code 3.
