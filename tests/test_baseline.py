@@ -67,6 +67,12 @@ class BaselineTests(unittest.TestCase):
         code, _ = run("p", "--no-user", "--no-git", "--baseline", "bad.json")
         self.assertEqual(code, 3)
 
+    def test_a_file_that_is_not_a_baseline_is_refused(self):
+        for text in ("[1]", '"x"', '{"findings": "x"}'):
+            (self.root / "other.json").write_text(text)
+            code, _ = run("p", "--no-user", "--no-git", "--baseline", "other.json")
+            self.assertEqual(code, 3, text)
+
 
 if __name__ == "__main__":
     unittest.main()

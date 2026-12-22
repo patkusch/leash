@@ -45,7 +45,9 @@ def write(findings: list[Finding], path: Path) -> int:
 
 
 def load(path: Path) -> set[str]:
-    data = json.loads(path.read_text(encoding="utf-8"))
+    data = json.loads(path.read_text(encoding="utf-8-sig"))
+    if not isinstance(data, dict) or not isinstance(data.get("findings", []), list):
+        raise ValueError("it is not a leash baseline (make one with --write-baseline)")
     return {e["fingerprint"] for e in data.get("findings", []) if isinstance(e, dict) and "fingerprint" in e}
 
 

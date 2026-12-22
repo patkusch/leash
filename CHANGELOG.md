@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `--baseline` given a JSON file that is not a leash baseline (a list, or a plain value) crashed with a Python error. It now says the file is not a baseline, with exit code 3.
 - A settings file with a byte that is not valid UTF-8 crashed leash with a Python error. It is now listed as a file leash could not read, and the rest of the check goes on.
 - A settings file that starts with a byte-order mark (Notepad and some Windows editors add one) was skipped as unreadable, so a password in it went unreported. It is now read like any other file.
 - A folder name with a typo was skipped without a word, so the run looked clean and passed. It now stops with exit code 3.
