@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.5.1 (2026-12-22)
 
 - The README said 194 tests; there are 206. A new test now fails when the count in the README is wrong.
 - A `.leashignore` file that started with a byte-order mark lost its first line, so that folder was checked after all. The mark is now skipped.
