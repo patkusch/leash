@@ -23,7 +23,8 @@ CLAUDE_KINDS = ("claude-user", "claude-managed", "claude-project", "claude-local
 
 def _denies(src: Source) -> list[str]:
     perms = src.data.get("permissions") if isinstance(src.data.get("permissions"), dict) else {}
-    return [d for d in perms.get("deny") or [] if isinstance(d, str)]
+    deny = perms.get("deny")
+    return [deny] if isinstance(deny, str) else [d for d in deny or [] if isinstance(d, str)]
 
 
 def env_files(project: Path) -> list[str]:

@@ -32,6 +32,13 @@ class Finding:
         return d
 
 
+def _items(value) -> list:
+    """A rule list. A single string counts as a list of one: a hand-edited file may leave out the brackets."""
+    if isinstance(value, str):
+        return [value]
+    return value if isinstance(value, list) else []
+
+
 def _proj(src: Source) -> str | None:
     return str(src.project) if src.project else None
 
@@ -107,7 +114,7 @@ def _permission_findings(src: Source) -> list[Finding]:
         out.append(Finding(level, "mode", f"may {g.what} (defaultMode is `{mode}`)", why,
                            "Remove `defaultMode` or set it to `default`.", str(src.path), _proj(src),
                            f"defaultMode: {mode}"))
-    for raw in perms.get("allow") or []:
+    for raw in _items(perms.get("allow")):
         if not isinstance(raw, str):
             continue
         out.extend(_secret_findings(raw, "a 'don't ask again' rule", src,
@@ -115,10 +122,10 @@ def _permission_findings(src: Source) -> list[Finding]:
                                     "password in it next time (use a variable, a prompt or a credentials file)."))
         out.append(_rule_finding(raw, parse(raw), src))
     for key, label in (("deny", "a deny rule"), ("ask", "an ask rule")):
-        for raw in perms.get(key) or []:
+        for raw in _items(perms.get(key)):
             if isinstance(raw, str):
                 out.extend(_secret_findings(raw, label, src, "Delete the rule."))
-    denies = [d for d in (perms.get("deny") or []) if isinstance(d, str)]
+    denies = [d for d in _items(perms.get("deny")) if isinstance(d, str)]
     if denies:
         out.append(Finding("info", "rule", f"{len(denies)} deny rule(s) are set: these always ask or refuse",
                            "Deny rules win over allow rules. Good.", "", str(src.path), _proj(src),
@@ -202,7 +209,7 @@ def _global_findings(src: Source) -> list[Finding]:
     for proj, cfg in projects.items():
         if not isinstance(cfg, dict):
             continue
-        for raw in cfg.get("allowedTools") or []:
+        for raw in _items(cfg.get("allowedTools")):
             if not isinstance(raw, str):
                 continue
             for f in _secret_findings(raw, "an allowed-tool entry", src, "Delete the entry."):
@@ -284,7 +291,7 @@ def _gemini_findings(src: Source) -> list[Finding]:
                            "Set `general.defaultApprovalMode` to `default`.", str(src.path), _proj(src),
                            "general.defaultApprovalMode = auto_edit"))
     tools = d.get("tools") if isinstance(d.get("tools"), dict) else {}
-    for raw in tools.get("allowed") or []:
+    for raw in _items(tools.get("allowed")):
         if not isinstance(raw, str):
             continue
         out.extend(_secret_findings(raw, "a `tools.allowed` entry", src,

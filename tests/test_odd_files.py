@@ -33,6 +33,14 @@ class OddFileTests(unittest.TestCase):
         src, _ = self.kinds()
         self.assertIn("not UTF-8", src.error)
 
+    def test_a_rule_list_written_as_one_string_is_still_graded(self):
+        # Hand-edited files sometimes hold "allow": "Bash(rm -rf:*)" without the brackets of a list.
+        self.settings.write_text('{"permissions": {"allow": "Bash(rm -rf:*)", "deny": "Bash(curl:*)"}}')
+        src = scan([self.tmp], include_user=False).sources[0]
+        found = audit_source(src, use_git=False)
+        self.assertEqual([f.rule for f in found if f.kind == "rule" and f.level != "info"], ["Bash(rm -rf:*)"])
+        self.assertTrue(any("1 deny rule" in f.title for f in found))
+
 
 if __name__ == "__main__":
     unittest.main()
